@@ -11,7 +11,7 @@ public class PartyServer {
     static final String KEY = System.getenv("FLW_SECRET_KEY");
     static final String BASE_URL = System.getenv().getOrDefault("BASE_URL", "http://localhost:8080");
     static final long MIN = 35_000;
-    static final LocalDate DEADLINE = LocalDate.of(2027, 1, 17);
+    static final LocalDate DEADLINE = LocalDate.of(2027, 1, 16);
     static final HttpClient HTTP = HttpClient.newHttpClient();
 
     public static void main(String[] args) throws IOException {
@@ -58,7 +58,7 @@ public class PartyServer {
             {"tx_ref":"%s","amount":%d,"currency":"UGX","redirect_url":"%s/done",
              "payment_options":"mobilemoneyuganda,card",
              "customer":{"email":"%s","name":"%s","phonenumber":"%s"},
-             "customizations":{"title":"Utron Mega House Party"}}
+             "customizations":{"title":"UTRON EVENTS"}}
             """.formatted(ref, amount, BASE_URL, email, name, phone);
 
         String reply = call(HttpRequest.newBuilder(URI.create("https://api.flutterwave.com/v3/payments"))
